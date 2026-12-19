@@ -1,7 +1,9 @@
-# demo
-demo for agile
-## Agile Methodology
+Stakeholder Identification – Learning Management System (LMS)
 
-Agile is a software development methodology that follows an iterative and incremental approach to developing software. It divides the project into small parts called iterations or sprints, where each part is developed, tested, and improved continuously. Agile encourages teamwork, communication, customer feedback, and flexibility to adapt to changing requirements. It helps developers identify errors early, improve software quality, and deliver the project within a shorter time. In the Learning Management System (LMS) project, Agile methodology is used to develop different modules such as Admin, Teacher, and Student separately. Each module is designed, developed, tested, and integrated step by step to ensure that the system works efficiently and meets user requirements.
-
-For the Learning Management System (LMS) project, Agile methodology is useful because modules such as student registration, login, course management, assignments, attendance, and results can be developed and tested separately. Thus, Agile helps complete the project efficiently while maintaining software quality.
+Sr. No. | Stakeholder Name       | Role                 | Responsibilities
+1       | Admin                  | System Administrator | Manages users, students, teachers, courses, and overall system activities.
+2       | Student                | Learner              | Registers, logs in, views courses, downloads study materials, submits assignments, and checks results.
+3       | Teacher                | Instructor           | Uploads study materials, creates assignments, manages attendance, and evaluates students.
+4       | Developer              | Software Developer   | Develops, tests, maintains, and updates the LMS application.
+5       | Institution Management | Decision Maker       | Monitors academic activities, manages educational policies, and ensures effective system usage.
+6       | Database Administrator | Database Manager     | Maintains the database, manages data security, performs backups, and ensures data accuracy.
