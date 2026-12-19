@@ -1,48 +1,83 @@
-require('dotenv').config();
-const { Pool } = require('pg');
 
-const pool = new Pool({
- user:process.env.DB_USER,
- host:process.env.DB_HOST,
- database:process.env.DB_NAME,
- password:process.env.DB_PASSWORD,
- port:parseInt(process.env.DB_PORT || '5432'),
- max:10,
- idleTimeoutMillis:30000
-});
+from flask import Flask, render_template, request, redirect
+import sqlite3
 
-console.log("Database connection pool established successfully.");
+app = Flask(__name__)
 
-async function getStudentByEmail(emailInput){
-const secureQuery = 'SELECT id, name, email FROM students WHERE email = $1';
-const parameters=[emailInput];
+def get_db():
+    return sqlite3.connect("lms.db")
 
-try{
-  const result = await pool.query(secureQuery,parameters);
-  if(result.rows.length > 0)
-  {
-   console.log("\n[SUCCESS] Record Found:");
-   console.table(result.rows);
-  }
-  else{
-   console.log(`\n[INFO] No records matched search query parameters for: ${emailInput}`);
-  }
-  }
-catch(error){
-   console.error("\n[ERROR] An error occured executing the database query:",error.message);
-}
-}
-async function runLab(){
-  console.log("\n--- Executing Safe Parameterizes Query---");
-  await getStudentByEmail('rohit@gmail.com');
-  
-  console.log("\n---Testing Non-Existent Record Query ---");
-  
-  await getStudentByEmail('supriya@gmail.com');
-  
- 
-   await pool.end();
- console.log("\nConnection pool closed cleanly. Lab execution completed.");  
-}
-runLab();
+def create_table():
+    con = get_db()
+    cur = con.cursor()
 
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT,
+            email TEXT UNIQUE,
+            password TEXT,
+            role TEXT
+        )
+    """)
+
+    con.commit()
+    con.close()
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        name = request.form["name"]
+        email = request.form["email"]
+        password = request.form["password"]
+        role = request.form["role"]
+
+        con = get_db()
+        cur = con.cursor()
+
+        try:
+            cur.execute(
+                "INSERT INTO users (name,email,password,role) VALUES (?,?,?,?)",
+                (name, email, password, role)
+            )
+            con.commit()
+        except sqlite3.IntegrityError:
+            con.close()
+            return "Email already registered"
+
+        con.close()
+        return redirect("/")
+
+    return render_template("register.html")
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form["email"]
+        password = request.form["password"]
+
+        con = get_db()
+        cur = con.cursor()
+
+        cur.execute(
+            "SELECT * FROM users WHERE email=? AND password=?",
+            (email, password)
+        )
+
+        user = cur.fetchone()
+        con.close()
+
+        if user:
+            return f"Welcome {user[1]}! Role: {user[4]}"
+
+        return "Invalid email or password"
+
+    return render_template("login.html")
+
+if __name__ == "__main__":
+    create_table()
+    app.run(debug=True)
