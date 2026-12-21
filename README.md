@@ -1,4 +1,4 @@
-Project Title: Learning Management System (LMS)
+Project Title: Learning Management System (LMS) 
 
 tea members: Supriya Jagap 
              Vaishanavi Nanaware
