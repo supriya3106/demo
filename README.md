@@ -1,9 +1,15 @@
-Stakeholder Identification – Learning Management System (LMS)
+Project Title: Learning Management System (LMS)
 
-Sr. No. | Stakeholder Name       | Role                 | Responsibilities
-1       | Admin                  | System Administrator | Manages users, students, teachers, courses, and overall system activities.
-2       | Student                | Learner              | Registers, logs in, views courses, downloads study materials, submits assignments, and checks results.
-3       | Teacher                | Instructor           | Uploads study materials, creates assignments, manages attendance, and evaluates students.
-4       | Developer              | Software Developer   | Develops, tests, maintains, and updates the LMS application.
-5       | Institution Management | Decision Maker       | Monitors academic activities, manages educational policies, and ensures effective system usage.
-6       | Database Administrator | Database Manager     | Maintains the database, manages data security, performs backups, and ensures data accuracy.
+tea members: Supriya Jagap 
+             Vaishanavi Nanaware
+
+Project Description
+The Learning Management System is a web-based application designed to provide an online learning platform for students and teachers. It allows teachers to create courses, upload study materials, assign tasks, and conduct quizzes. Students can enroll in courses, access learning materials, submit assignments, and track their progress. The system makes learning easy, flexible, and accessible anytime and anywhere.
+
+Tools and Technologies
+- Frontend: HTML, CSS, JavaScript, Bootstrap
+- Backend: Python (Django)
+- Database: MySQL
+- IDE: Visual Studio Code
+- Server: Django Development Server
+- Version Control: Git and GitHub
